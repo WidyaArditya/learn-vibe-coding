@@ -1,0 +1,11 @@
+build an issue.md palnning for invitation wedding web for selling on marketplace in indonesia:
+make new project in this directory:
+
+use bun.
+dependency:
+-elysiaJs
+-drizzle
+-MySql
+
+no need to pay attention to much on detail as along it's run well and can be sell to customer.
+you just need to give high end intructsion where can read for programmer and othe LLM

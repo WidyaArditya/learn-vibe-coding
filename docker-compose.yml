@@ -1,0 +1,35 @@
+# Usage: cp .env.example .env (edit secrets), then `docker compose up -d --build`
+# First run only: docker compose exec app bun run db:seed
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: undangan
+      MYSQL_USER: undangan
+      MYSQL_PASSWORD: ${DB_PASSWORD:-undangan}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-rootpass}
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      retries: 20
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      DATABASE_URL: mysql://undangan:${DB_PASSWORD:-undangan}@db:3306/undangan?allowPublicKeyRetrieval=true
+    ports:
+      - "127.0.0.1:3000:3000" # put Caddy/Nginx in front for HTTPS
+    volumes:
+      - ./uploads:/app/uploads
+
+volumes:
+  mysql-data:
