@@ -162,7 +162,7 @@ html:not(.js) #open-btn { display: none; }
 .map-box iframe { width: 100%; height: 240px; border: 0; display: block; }
 
 /* ---------- Story ---------- */
-.timeline { position: relative; padding-left: 28px; }
+.timeline { position: relative; padding-left: 28px; max-width: 460px; margin-left: auto; margin-right: auto; }
 .timeline::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 1px; background: var(--accent); opacity: .5; }
 .story { position: relative; margin-bottom: 26px; }
 .story::before { content: ""; position: absolute; left: -26px; top: 8px; width: 11px; height: 11px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px var(--bg-alt); }
