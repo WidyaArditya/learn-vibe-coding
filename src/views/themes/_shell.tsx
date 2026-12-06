@@ -69,6 +69,24 @@ function Floaters({ t, count = 5, seed = 1 }: { t: ThemeConfig; count?: number; 
   return <>{items}</>;
 }
 
+/**
+ * Gallery = 1 wide photo + a grid (2 per row on phones, 3 on desktop).
+ * Stretch the leftover photos so the last row never has a gap:
+ *   m-full  phone: the single leftover photo spans the full row
+ *   d-full  desktop: the single leftover photo spans the full row
+ *   d-half  desktop: the two leftover photos split the row in half
+ */
+function galleryFill(i: number, total: number): string {
+  if (i === 0) return "";
+  const rest = total - 1; // photos in the grid
+  const pos = i - 1; // position within the grid
+  const cls: string[] = [];
+  if (rest % 2 === 1 && pos === rest - 1) cls.push("m-full");
+  if (rest % 3 === 1 && pos === rest - 1) cls.push("d-full");
+  if (rest % 3 === 2 && pos >= rest - 2) cls.push("d-half");
+  return cls.join(" ");
+}
+
 const Divider = ({ t }: { t: ThemeConfig }) => (
   <span class="divider reveal" aria-hidden="true">{svg(t.ornaments.divider)}</span>
 );
@@ -279,7 +297,7 @@ export function InvitationShell(props: ThemeProps & { theme: ThemeConfig }) {
                 <p class="section-sub reveal">Sepenggal kisah yang kami abadikan</p>
                 <div class="gallery reveal-group">
                   {inv.gallery.map((url, i) => (
-                    <button type="button" data-lb={i} aria-label={`Foto ${i + 1}`}>
+                    <button type="button" class={galleryFill(i, inv.gallery.length)} data-lb={i} aria-label={`Foto ${i + 1}`}>
                       <img src={url} alt="" loading="lazy" decoding="async" />
                     </button>
                   ))}
