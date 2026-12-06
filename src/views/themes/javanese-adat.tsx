@@ -67,7 +67,8 @@ export const config: ThemeConfig = {
 .theme-javanese-adat .crest{width:110px}
 .theme-javanese-adat .person .full,.theme-javanese-adat .event .date{font-size:17px;letter-spacing:.04em}
 .theme-javanese-adat .upper{letter-spacing:.3em}
-.theme-javanese-adat #cover .curtain{background:#2a1b12}`,
+.theme-javanese-adat #cover .curtain{background:#2a1b12}
+.theme-javanese-adat .quote-text,.theme-javanese-adat .photo-break p:not(.font-script){font-family:'Lora',serif;font-size:18px;line-height:1.85}`,
   swatch: "linear-gradient(160deg,#2a1b12 0%,#4a2f1f 60%,#d4a64a 150%)",
 };
 
