@@ -43,6 +43,9 @@ export function demoInvitation(theme = "elegant-gold"): InvitationData {
       photo: img(PHOTOS[5]!, 600, 800),
     },
     coverPhoto: img(PHOTOS[0]!, 1400),
+    heroPhoto: "",
+    break1Photo: "",
+    break2Photo: "",
     quote:
       "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya diantaramu rasa kasih dan sayang.",
     quoteSource: "QS. Ar-Rum: 21",

@@ -29,6 +29,10 @@ export const invitations = mysqlTable("invitations", {
   bridePhoto: varchar("bride_photo", { length: 500 }).notNull().default(""),
 
   coverPhoto: varchar("cover_photo", { length: 500 }).notNull().default(""),
+  // Optional section backgrounds. Empty = fall back to gallery photos 1/2/3, then the cover.
+  heroPhoto: varchar("hero_photo", { length: 500 }).notNull().default(""),
+  break1Photo: varchar("break1_photo", { length: 500 }).notNull().default(""),
+  break2Photo: varchar("break2_photo", { length: 500 }).notNull().default(""),
   quote: text("quote"),
   quoteSource: varchar("quote_source", { length: 150 }).notNull().default(""),
   musicUrl: varchar("music_url", { length: 500 }).notNull().default(""),

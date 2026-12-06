@@ -97,9 +97,9 @@ export function InvitationShell(props: ThemeProps & { theme: ThemeConfig }) {
   const couple = `${inv.groom.nickname} & ${inv.bride.nickname}`;
   const first = inv.events[0];
   const coverImg = inv.coverPhoto || inv.gallery[0] || "";
-  const heroImg = inv.gallery[0] || coverImg;
-  const breakImg1 = inv.gallery[1] || coverImg;
-  const breakImg2 = inv.gallery[2] || coverImg;
+  const heroImg = inv.heroPhoto || inv.gallery[0] || coverImg;
+  const breakImg1 = inv.break1Photo || inv.gallery[1] || coverImg;
+  const breakImg2 = inv.break2Photo || inv.gallery[2] || coverImg;
   const title = `The Wedding of ${couple}`;
   const desc = first
     ? `${formatDateLong(first.date)} · ${first.venue}. Tanpa mengurangi rasa hormat, kami mengundang Anda untuk hadir.`

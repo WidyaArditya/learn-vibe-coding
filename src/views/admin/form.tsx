@@ -233,8 +233,17 @@ export function InvitationForm(props: {
           })}
         </div>
 
-        <Card title="Sampul, Kutipan & Musik">
-          <Upload label="Foto sampul (juga dipakai untuk preview link WhatsApp)" name="cover_photo" value={d.coverPhoto} />
+        <Card title="Foto Halaman" desc="Foto latar tiap bagian undangan. Boleh dikosongkan: otomatis memakai foto galeri.">
+          <div class="grid gap-5 sm:grid-cols-2">
+            <Upload label="1. Sampul (layar pembuka)" name="cover_photo" value={d.coverPhoto} hint="Juga dipakai untuk preview link WhatsApp. Kosong = foto galeri ke-1." />
+            <Upload label="2. Latar hero (setelah undangan dibuka)" name="hero_photo" value={d.heroPhoto} hint="Kosong = foto galeri ke-1." />
+            <Upload label="3. Foto selingan 1 (sebelum Acara)" name="break1_photo" value={d.break1Photo} hint="Foto lebar dengan efek parallax. Kosong = foto galeri ke-2." />
+            <Upload label="4. Foto selingan 2 (sebelum RSVP)" name="break2_photo" value={d.break2Photo} hint="Foto lebar dengan efek parallax. Kosong = foto galeri ke-3." />
+          </div>
+          <p class="text-xs text-stone-400">Foto mempelai diatur di kartu Mempelai Pria / Wanita di atas.</p>
+        </Card>
+
+        <Card title="Kutipan & Musik">
           <Field label="Kutipan / ayat" name="quote" value={d.quote} textarea rows={3} />
           <Field label="Sumber kutipan" name="quote_source" value={d.quoteSource} placeholder="QS. Ar-Rum: 21" />
           <Upload label="Musik latar (MP3, maks 10 MB)" name="music_url" value={d.musicUrl} kind="audio" />
@@ -249,7 +258,7 @@ export function InvitationForm(props: {
           />
         </Card>
 
-        <Card title="Galeri Foto" desc="Maksimal 30 foto. Foto pertama & kedua juga dipakai sebagai latar parallax.">
+        <Card title="Galeri Foto" desc="Maksimal 30 foto. Foto ke-1 s.d. ke-3 juga menjadi latar otomatis jika Foto Halaman dikosongkan.">
           <div id="gallery-list" class="grid grid-cols-3 sm:grid-cols-6 gap-3" data-next={d.gallery.length}>
             {d.gallery.map((url, i) => (
               <div data-row class="relative group">
@@ -305,7 +314,7 @@ export function emptyInvitation(): InvitationData {
   const p = { name: "", nickname: "", parents: "", instagram: "", photo: "" };
   return {
     slug: "", theme: Object.keys(themes)[0]!, status: "draft", expiresAt: "", orderRef: "",
-    groom: { ...p }, bride: { ...p }, coverPhoto: "", quote: "", quoteSource: "", musicUrl: "",
+    groom: { ...p }, bride: { ...p }, coverPhoto: "", heroPhoto: "", break1Photo: "", break2Photo: "", quote: "", quoteSource: "", musicUrl: "",
     giftAddress: "", events: [], gallery: [], stories: [], gifts: [],
   };
 }

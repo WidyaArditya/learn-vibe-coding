@@ -44,6 +44,9 @@ export interface InvitationData {
   groom: Person;
   bride: Person;
   coverPhoto: string;
+  heroPhoto: string; // "" = gallery[0]
+  break1Photo: string; // "" = gallery[1]
+  break2Photo: string; // "" = gallery[2]
   quote: string;
   quoteSource: string;
   musicUrl: string;
