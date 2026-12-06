@@ -53,10 +53,13 @@ function Floaters({ t, count = 5, seed = 1 }: { t: ThemeConfig; count?: number; 
   const items: Html[] = [];
   for (let i = 0; i < count; i++) {
     const r = (n: number) => ((Math.sin(seed * 97 + i * 31 + n * 13) + 1) / 2); // deterministic pseudo-random
-    const size = 14 + Math.round(r(1) * 22);
-    const style = `left:${Math.round(r(2) * 92)}%;top:${Math.round(r(3) * 90)}%;width:${size}px;height:${size}px;opacity:${(0.35 + r(4) * 0.5).toFixed(2)}`;
+    const size = 14 + Math.round(r(1) * 18);
+    // Alternate left/right and stay in the outer 6% of the width so they never sit on text.
+    const side = i % 2 === 0 ? "left" : "right";
+    const top = Math.round(((i + r(3)) / count) * 86) + 4; // spread top-to-bottom
+    const style = `${side}:${(r(2) * 6).toFixed(1)}%;top:${top}%;width:${size}px;height:${size}px;opacity:${(0.35 + r(4) * 0.4).toFixed(2)}`;
     items.push(
-      <div class="orn" style={style} data-speed={(-0.6 + r(5) * 1.4).toFixed(2)} aria-hidden="true">
+      <div class={`orn fl ${side === "left" ? "l" : "r"}`} style={style} data-speed={(-0.6 + r(5) * 1.4).toFixed(2)} aria-hidden="true">
         <div class="float" style={`width:100%;height:100%;animation-delay:-${(r(6) * 8).toFixed(1)}s`}>
           {svg(t.ornaments.float[i % t.ornaments.float.length]!)}
         </div>
