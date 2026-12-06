@@ -187,7 +187,7 @@ export function InvitationShell(props: ThemeProps & { theme: ThemeConfig }) {
           {/* ================= COUPLE ================= */}
           <section class="section alt" id="couple">
             <Corner t={t} pos="tl" size={90} speed={0.3} />
-            <Corner t={t} pos="br" size={90} speed={-0.3} />
+            <Corner t={t} pos="tr" size={90} speed={0.3} />
             <div class="wrap">
               <p class="upper center reveal">Assalamu'alaikum Wr. Wb.</p>
               <p class="section-sub reveal" style="margin-top:12px">
