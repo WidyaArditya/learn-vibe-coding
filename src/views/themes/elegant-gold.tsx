@@ -40,7 +40,8 @@ export const config: ThemeConfig = {
     "--accent": "#c9a961",
     "--accent-ink": "#0e1726",
     "--line": "rgba(201,169,97,.28)",
-    "--overlay": "linear-gradient(180deg, rgba(14,23,38,.55), rgba(14,23,38,.9))",
+    "--overlay":
+      "linear-gradient(180deg, rgba(14,23,38,.55), rgba(14,23,38,.9))",
     "--font-script": "'Great Vibes', cursive",
     "--font-display": "'Cormorant Garamond', serif",
     "--font-body": "'Jost', sans-serif",

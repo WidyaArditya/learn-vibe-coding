@@ -78,10 +78,16 @@ h1, h2, h3, p { margin: 0; }
 .js #cover { position: fixed; inset: 0; z-index: 60; }
 #cover .cover-bg { position: absolute; inset: 0; background-size: cover; background-position: center; transform: scale(1.06); }
 #cover .cover-bg::after { content: ""; position: absolute; inset: 0; background: var(--overlay); }
-#cover .curtain { position: absolute; top: 0; bottom: 0; width: 50.5%; background: var(--bg); z-index: 0; display: none; }
+#cover .curtain { position: absolute; top: 0; bottom: 0; width: 50%; background: var(--bg); z-index: 0; display: none; }
 #cover .curtain::before { content: ""; position: absolute; inset: 0; background: var(--pattern); opacity: .6; }
-#cover .curtain.l { left: 0; border-right: 1px solid var(--accent); }
-#cover .curtain.r { right: 0; border-left: 1px solid var(--accent); }
+#cover .curtain.l { left: 0; }
+#cover .curtain.r { right: 0; }
+/* One seam line exactly at the centre, drawn on the left door so it leaves with it.
+   It fades out through the middle so it never cuts through the names or the button. */
+#cover .curtain.l::after {
+  content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 1px; transform: translateX(50%);
+  background: linear-gradient(180deg, var(--accent) 0%, transparent 18%, transparent 82%, var(--accent) 100%);
+}
 .cover-curtain #cover .curtain { display: block; }
 .cover-curtain #cover .cover-bg { opacity: .0; }
 .cover-curtain #cover { color: var(--text); }
