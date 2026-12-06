@@ -154,7 +154,7 @@ export function InvitationShell(props: ThemeProps & { theme: ThemeConfig }) {
         <style dangerouslySetInnerHTML={{ __html: `:root{${vars}}${t.css ?? ""}` }} />
         {coverImg && <link rel="preload" as="image" href={coverImg} />}
       </head>
-      <body class={`theme-${t.id} locked`}>
+      <body class={`theme-${t.id} locked${mode === "demo" ? " is-demo" : ""}`}>
         {mode === "preview" && <div class="preview-bar">Mode pratinjau — RSVP & ucapan tidak disimpan</div>}
 
         {/* ================= COVER ================= */}
@@ -435,6 +435,7 @@ export function InvitationShell(props: ThemeProps & { theme: ThemeConfig }) {
         </button>
         {mode === "demo" && (
           <div class="demo-bar">
+            <span>Contoh tema <b>{t.name}</b></span>
             <a class="btn small" href={waOrder} target="_blank" rel="noopener">Pesan Tema Ini</a>
           </div>
         )}

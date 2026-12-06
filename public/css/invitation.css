@@ -239,9 +239,18 @@ html:not(.js) #open-btn { display: none; }
   transform: translate(-50%, 12px); transition: opacity .35s var(--ease), transform .35s var(--ease);
 }
 #toast.show { opacity: 1; transform: translate(-50%, 0); }
+/* Demo pages only: a slim full-width bar instead of a floating button that covered content */
 .demo-bar {
-  position: fixed; left: 12px; bottom: 18px; z-index: 50; display: flex; gap: 8px;
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 55;
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+  background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px);
+  border-top: 1px solid var(--line); font-size: 13px; color: var(--text);
 }
+.demo-bar .btn { box-shadow: none; }
+.is-demo #music-btn { bottom: 74px; }
+.is-demo #toast { bottom: 140px; }
+.is-demo .footer { padding-bottom: 110px; }
 .preview-bar { position: sticky; top: 0; z-index: 70; background: #111; color: #fff; text-align: center; font: 13px/1 system-ui, sans-serif; padding: 10px; }
 
 /* ---------- Reveal (hidden only while JS motion is active) ---------- */
