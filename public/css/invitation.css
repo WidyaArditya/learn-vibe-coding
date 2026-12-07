@@ -270,6 +270,17 @@ html:not(.js) #open-btn { display: none; }
   .section { padding: 110px 28px; }
 }
 
+/* Large screens: keep text columns narrow for readability, but give the
+   visual sections (events, gallery) and the countdown more room. */
+@media (min-width: 1024px) {
+  #events > .wrap, #gallery > .wrap { max-width: 920px; }
+  .events { gap: 28px; }
+  .countdown { gap: 14px; }
+  .cd-box { width: 88px; padding: 16px 0 14px; }
+  .cd-num { font-size: 36px; }
+  .section-title { font-size: 52px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sway, .sway-slow, .float, .scroll-hint span, .cd-num.tick, #music-btn.playing .disc, .wish.new { animation: none !important; }
   .btn, .gallery img, .gallery button { transition: none !important; }
