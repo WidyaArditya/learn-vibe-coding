@@ -53,10 +53,13 @@ function Floaters({ t, count = 5, seed = 1 }: { t: ThemeConfig; count?: number; 
   const items: Html[] = [];
   for (let i = 0; i < count; i++) {
     const r = (n: number) => ((Math.sin(seed * 97 + i * 31 + n * 13) + 1) / 2); // deterministic pseudo-random
-    const size = 14 + Math.round(r(1) * 22);
-    const style = `left:${Math.round(r(2) * 92)}%;top:${Math.round(r(3) * 90)}%;width:${size}px;height:${size}px;opacity:${(0.35 + r(4) * 0.5).toFixed(2)}`;
+    const size = 14 + Math.round(r(1) * 18);
+    // Alternate left/right and stay in the outer 6% of the width so they never sit on text.
+    const side = i % 2 === 0 ? "left" : "right";
+    const top = Math.round(((i + r(3)) / count) * 86) + 4; // spread top-to-bottom
+    const style = `${side}:${(r(2) * 6).toFixed(1)}%;top:${top}%;width:${size}px;height:${size}px;opacity:${(0.35 + r(4) * 0.4).toFixed(2)}`;
     items.push(
-      <div class="orn" style={style} data-speed={(-0.6 + r(5) * 1.4).toFixed(2)} aria-hidden="true">
+      <div class={`orn fl ${side === "left" ? "l" : "r"}`} style={style} data-speed={(-0.6 + r(5) * 1.4).toFixed(2)} aria-hidden="true">
         <div class="float" style={`width:100%;height:100%;animation-delay:-${(r(6) * 8).toFixed(1)}s`}>
           {svg(t.ornaments.float[i % t.ornaments.float.length]!)}
         </div>
@@ -64,6 +67,24 @@ function Floaters({ t, count = 5, seed = 1 }: { t: ThemeConfig; count?: number; 
     );
   }
   return <>{items}</>;
+}
+
+/**
+ * Gallery = 1 wide photo + a grid (2 per row on phones, 3 on desktop).
+ * Stretch the leftover photos so the last row never has a gap:
+ *   m-full  phone: the single leftover photo spans the full row
+ *   d-full  desktop: the single leftover photo spans the full row
+ *   d-half  desktop: the two leftover photos split the row in half
+ */
+function galleryFill(i: number, total: number): string {
+  if (i === 0) return "";
+  const rest = total - 1; // photos in the grid
+  const pos = i - 1; // position within the grid
+  const cls: string[] = [];
+  if (rest % 2 === 1 && pos === rest - 1) cls.push("m-full");
+  if (rest % 3 === 1 && pos === rest - 1) cls.push("d-full");
+  if (rest % 3 === 2 && pos >= rest - 2) cls.push("d-half");
+  return cls.join(" ");
 }
 
 const Divider = ({ t }: { t: ThemeConfig }) => (
@@ -82,9 +103,9 @@ function EventCard({ ev, couple }: { ev: EventItem; couple: string }) {
       <div class="actions">
         <a class="btn small" href={mapsLink} target="_blank" rel="noopener">📍 Lihat Lokasi</a>
         <a class="btn small ghost" href={googleCalendarUrl(ev, couple)} target="_blank" rel="noopener">🗓 Simpan Tanggal</a>
+        <button type="button" class="btn small ghost map-toggle" data-map-toggle>🗺 Tampilkan Peta</button>
       </div>
       <div class="map-box" data-map={mapsEmbedUrl(ev.venue, ev.address)} hidden></div>
-      <button type="button" class="btn small ghost" style="margin-top:12px" data-map-toggle>Tampilkan Peta</button>
     </div>
   );
 }
@@ -133,7 +154,7 @@ export function InvitationShell(props: ThemeProps & { theme: ThemeConfig }) {
         <style dangerouslySetInnerHTML={{ __html: `:root{${vars}}${t.css ?? ""}` }} />
         {coverImg && <link rel="preload" as="image" href={coverImg} />}
       </head>
-      <body class={`theme-${t.id} locked`}>
+      <body class={`theme-${t.id} locked${mode === "demo" ? " is-demo" : ""}`}>
         {mode === "preview" && <div class="preview-bar">Mode pratinjau — RSVP & ucapan tidak disimpan</div>}
 
         {/* ================= COVER ================= */}
@@ -187,11 +208,11 @@ export function InvitationShell(props: ThemeProps & { theme: ThemeConfig }) {
           {/* ================= COUPLE ================= */}
           <section class="section alt" id="couple">
             <Corner t={t} pos="tl" size={90} speed={0.3} />
-            <Corner t={t} pos="br" size={90} speed={-0.3} />
+            <Corner t={t} pos="tr" size={90} speed={0.3} />
             <div class="wrap">
               <p class="upper center reveal">Assalamu'alaikum Wr. Wb.</p>
               <p class="section-sub reveal" style="margin-top:12px">
-                Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:
+                Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan <span style="white-space:nowrap">putra-putri</span> kami:
               </p>
               <div class="couple">
                 {[inv.groom, null, inv.bride].map((p) =>
@@ -276,7 +297,7 @@ export function InvitationShell(props: ThemeProps & { theme: ThemeConfig }) {
                 <p class="section-sub reveal">Sepenggal kisah yang kami abadikan</p>
                 <div class="gallery reveal-group">
                   {inv.gallery.map((url, i) => (
-                    <button type="button" data-lb={i} aria-label={`Foto ${i + 1}`}>
+                    <button type="button" class={galleryFill(i, inv.gallery.length)} data-lb={i} aria-label={`Foto ${i + 1}`}>
                       <img src={url} alt="" loading="lazy" decoding="async" />
                     </button>
                   ))}
@@ -414,6 +435,7 @@ export function InvitationShell(props: ThemeProps & { theme: ThemeConfig }) {
         </button>
         {mode === "demo" && (
           <div class="demo-bar">
+            <span>Contoh tema <b>{t.name}</b></span>
             <a class="btn small" href={waOrder} target="_blank" rel="noopener">Pesan Tema Ini</a>
           </div>
         )}

@@ -184,7 +184,7 @@
   // ---------------------------------------------------------------- maps (load iframe on demand)
   $$("[data-map-toggle]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var box = btn.previousElementSibling;
+      var card = btn.closest(".event"); var box = card && card.querySelector(".map-box");
       if (!box) return;
       if (!box.firstChild) {
         var f = document.createElement("iframe");
@@ -195,7 +195,7 @@
         box.appendChild(f);
       }
       box.hidden = !box.hidden;
-      btn.textContent = box.hidden ? "Tampilkan Peta" : "Sembunyikan Peta";
+      btn.textContent = box.hidden ? "🗺 Tampilkan Peta" : "🗺 Sembunyikan Peta";
       if (hasGsap) ST.refresh();
     });
   });

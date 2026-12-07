@@ -48,7 +48,7 @@ export const config: ThemeConfig = {
     "--bg-alt": "#f6ece6",
     "--surface": "#fffdfb",
     "--text": "#5b4746",
-    "--muted": "#94807d",
+    "--muted": "#765f5c",
     "--accent": "#c97a86",
     "--accent-ink": "#fff",
     "--line": "rgba(201,122,134,.22)",
@@ -65,7 +65,9 @@ export const config: ThemeConfig = {
   css: `.theme-floral-pastel .orn{color:#c97a86}
 .theme-floral-pastel .person .frame{border-radius:50%;width:220px;height:220px}
 .theme-floral-pastel .person .frame img{border-radius:50%}
-.theme-floral-pastel .section-title{font-size:48px}`,
+.theme-floral-pastel .section-title{font-size:48px}
+.theme-floral-pastel .btn.ghost,.theme-floral-pastel .person .ig,.theme-floral-pastel .quote-src,.theme-floral-pastel .story .year,.theme-floral-pastel .gift .prov,.theme-floral-pastel .footer a{color:#9e4d61;border-color:#9e4d61}
+.theme-floral-pastel .btn:not(.ghost){background:#a8566a}`,
   swatch: "linear-gradient(160deg,#fbf6f1 0%,#f6dfe2 55%,#a9bfa5 140%)",
 };
 

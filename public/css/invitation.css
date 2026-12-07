@@ -63,6 +63,12 @@ h1, h2, h3, p { margin: 0; }
 .orn svg { width: 100%; height: 100%; display: block; }
 .orn.tl { top: 10px; left: 10px; } .orn.tr { top: 10px; right: 10px; }
 .orn.bl { bottom: 10px; left: 10px; } .orn.br { bottom: 10px; right: 10px; }
+/* Floating ornaments: on phones the text nearly fills the width, so keep them
+   small and inside the 22px side padding. */
+@media (max-width: 719px) {
+  .orn.fl { width: 14px !important; height: 14px !important; }
+  .orn.fl.l { left: 4px !important; } .orn.fl.r { right: 4px !important; }
+}
 .flip-x { transform: scaleX(-1); } .flip-y { transform: scaleY(-1); } .flip-xy { transform: scale(-1); }
 .sway { animation: sway 7s ease-in-out infinite; transform-origin: 30% 30%; }
 .sway-slow { animation: sway 11s ease-in-out infinite; }
@@ -78,13 +84,27 @@ h1, h2, h3, p { margin: 0; }
 .js #cover { position: fixed; inset: 0; z-index: 60; }
 #cover .cover-bg { position: absolute; inset: 0; background-size: cover; background-position: center; transform: scale(1.06); }
 #cover .cover-bg::after { content: ""; position: absolute; inset: 0; background: var(--overlay); }
-#cover .curtain { position: absolute; top: 0; bottom: 0; width: 50.5%; background: var(--bg); z-index: 0; display: none; }
-#cover .curtain::before { content: ""; position: absolute; inset: 0; background: var(--pattern); opacity: .6; }
-#cover .curtain.l { left: 0; border-right: 1px solid var(--accent); }
-#cover .curtain.r { right: 0; border-left: 1px solid var(--accent); }
+#cover .curtain { position: absolute; top: 0; bottom: 0; width: 50%; background: var(--bg); z-index: 0; display: none; overflow: hidden; }
+/* The pattern layer is as wide as the whole screen and anchored to the outer edge,
+   so both doors show one continuous tile; overflow:hidden clips it to its own half. */
+#cover .curtain::before { content: ""; position: absolute; top: 0; bottom: 0; width: 200%; background: var(--pattern); opacity: .6; }
+#cover .curtain.l { left: 0; }
+#cover .curtain.l::before { left: 0; }
+#cover .curtain.r { right: 0; }
+#cover .curtain.r::before { right: 0; }
+/* Each door carries its own gold edge, so both sides have a line when they slide apart.
+   Fades out through the middle so it never cuts through the names or the button. */
+#cover .curtain::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 1px;
+  background: linear-gradient(180deg, var(--accent) 0%, transparent 18%, transparent 82%, var(--accent) 100%);
+}
+#cover .curtain.l::after { right: 0; }
+#cover .curtain.r::after { left: 0; }
 .cover-curtain #cover .curtain { display: block; }
 .cover-curtain #cover .cover-bg { opacity: .0; }
-.cover-curtain #cover { color: var(--text); }
+/* The doors themselves are the backdrop, so the cover box must be see-through:
+   as they slide apart the hero shows between them instead of a blank screen. */
+.cover-curtain #cover { color: var(--text); background: transparent; }
 .cover-inner { position: relative; z-index: 3; padding: 40px 26px; max-width: 520px; }
 .cover-names { font-family: var(--font-script); font-size: clamp(48px, 13vw, 76px); line-height: 1.05; margin: 10px 0; }
 .cover-guest { margin-top: 34px; font-size: 13px; }
@@ -107,9 +127,10 @@ html:not(.js) #open-btn { display: none; }
 .plx { position: relative; overflow: hidden; }
 .plx-bg { position: absolute; left: 0; right: 0; top: -12%; bottom: -12%; background-size: cover; background-position: center; will-change: transform; }
 .photo-break { height: 62svh; min-height: 340px; display: flex; align-items: center; justify-content: center; color: #fff; text-align: center; padding: 0 30px; }
-.photo-break::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.38); }
+/* Darker in the middle where the text sits, lighter at the edges so the photo still shows */
+.photo-break::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(0,0,0,.55), rgba(0,0,0,.3)); }
 .photo-break .wrap { z-index: 2; }
-.photo-break p { font-family: var(--font-display); font-style: italic; font-size: 20px; line-height: 1.5; }
+.photo-break p { font-family: var(--font-display); font-style: italic; font-size: 20px; line-height: 1.5; text-shadow: 0 2px 14px rgba(0,0,0,.6), 0 1px 3px rgba(0,0,0,.5); }
 .photo-break p.font-script { font-family: var(--font-script); font-style: normal; font-size: 54px; line-height: 1.1; }
 
 /* ---------- Couple ---------- */
@@ -145,12 +166,14 @@ html:not(.js) #open-btn { display: none; }
 .event .time { margin: 4px 0 14px; color: var(--muted); }
 .event .venue { font-weight: 600; }
 .event .addr { color: var(--muted); font-size: 14px; margin: 4px auto 18px; max-width: 360px; }
-.event .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.event .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 340px; margin: 0 auto; }
+.event .actions .btn { padding-left: 10px; padding-right: 10px; white-space: nowrap; }
+.event .actions .map-toggle { grid-column: 1 / -1; }
 .map-box { margin-top: 18px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
 .map-box iframe { width: 100%; height: 240px; border: 0; display: block; }
 
 /* ---------- Story ---------- */
-.timeline { position: relative; padding-left: 28px; }
+.timeline { position: relative; padding-left: 28px; max-width: 460px; margin-left: auto; margin-right: auto; }
 .timeline::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 1px; background: var(--accent); opacity: .5; }
 .story { position: relative; margin-bottom: 26px; }
 .story::before { content: ""; position: absolute; left: -26px; top: 8px; width: 11px; height: 11px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px var(--bg-alt); }
@@ -160,7 +183,7 @@ html:not(.js) #open-btn { display: none; }
 /* ---------- Gallery ---------- */
 .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .gallery button { border: 0; padding: 0; background: var(--bg-alt); border-radius: 12px; overflow: hidden; cursor: zoom-in; aspect-ratio: 3/4; }
-.gallery button:first-child { grid-column: span 2; aspect-ratio: 16/10; }
+.gallery button:first-child, .gallery button.m-full { grid-column: span 2; aspect-ratio: 16/10; }
 .gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease), filter .6s; }
 .gallery button:hover img { transform: scale(1.05); }
 .gallery button { transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
@@ -227,9 +250,18 @@ html:not(.js) #open-btn { display: none; }
   transform: translate(-50%, 12px); transition: opacity .35s var(--ease), transform .35s var(--ease);
 }
 #toast.show { opacity: 1; transform: translate(-50%, 0); }
+/* Demo pages only: a slim full-width bar instead of a floating button that covered content */
 .demo-bar {
-  position: fixed; left: 12px; bottom: 18px; z-index: 50; display: flex; gap: 8px;
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 55;
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+  background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px);
+  border-top: 1px solid var(--line); font-size: 13px; color: var(--text);
 }
+.demo-bar .btn { box-shadow: none; }
+.is-demo #music-btn { bottom: 74px; }
+.is-demo #toast { bottom: 140px; }
+.is-demo .footer { padding-bottom: 110px; }
 .preview-bar { position: sticky; top: 0; z-index: 70; background: #111; color: #fff; text-align: center; font: 13px/1 system-ui, sans-serif; padding: 10px; }
 
 /* ---------- Reveal (hidden only while JS motion is active) ---------- */
@@ -238,9 +270,23 @@ html:not(.js) #open-btn { display: none; }
 @media (min-width: 720px) {
   .couple { grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; }
   .events { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-  .gallery { grid-template-columns: repeat(3, 1fr); }
-  .gallery button:first-child { grid-column: span 3; aspect-ratio: 21/9; }
+  /* 6 tracks: normal photos span 2 (= 3 per row); leftovers stretch to fill the last row */
+  .gallery { grid-template-columns: repeat(6, 1fr); }
+  .gallery button, .gallery button.m-full { grid-column: span 2; aspect-ratio: 3/4; }
+  .gallery button.d-half { grid-column: span 3; aspect-ratio: 4/3; }
+  .gallery button.d-full, .gallery button:first-child { grid-column: span 6; aspect-ratio: 21/9; }
   .section { padding: 110px 28px; }
+}
+
+/* Large screens: keep text columns narrow for readability, but give the
+   visual sections (events, gallery) and the countdown more room. */
+@media (min-width: 1024px) {
+  #events > .wrap, #gallery > .wrap { max-width: 920px; }
+  .events { gap: 28px; }
+  .countdown { gap: 14px; }
+  .cd-box { width: 88px; padding: 16px 0 14px; }
+  .cd-num { font-size: 36px; }
+  .section-title { font-size: 52px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
