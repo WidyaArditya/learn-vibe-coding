@@ -212,7 +212,7 @@ export function InvitationShell(props: ThemeProps & { theme: ThemeConfig }) {
             <div class="wrap">
               <p class="upper center reveal">Assalamu'alaikum Wr. Wb.</p>
               <p class="section-sub reveal" style="margin-top:12px">
-                Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:
+                Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan <span style="white-space:nowrap">putra-putri</span> kami:
               </p>
               <div class="couple">
                 {[inv.groom, null, inv.bride].map((p) =>
