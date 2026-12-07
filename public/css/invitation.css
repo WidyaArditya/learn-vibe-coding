@@ -119,9 +119,10 @@ html:not(.js) #open-btn { display: none; }
 .plx { position: relative; overflow: hidden; }
 .plx-bg { position: absolute; left: 0; right: 0; top: -12%; bottom: -12%; background-size: cover; background-position: center; will-change: transform; }
 .photo-break { height: 62svh; min-height: 340px; display: flex; align-items: center; justify-content: center; color: #fff; text-align: center; padding: 0 30px; }
-.photo-break::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.38); }
+/* Darker in the middle where the text sits, lighter at the edges so the photo still shows */
+.photo-break::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(0,0,0,.55), rgba(0,0,0,.3)); }
 .photo-break .wrap { z-index: 2; }
-.photo-break p { font-family: var(--font-display); font-style: italic; font-size: 20px; line-height: 1.5; }
+.photo-break p { font-family: var(--font-display); font-style: italic; font-size: 20px; line-height: 1.5; text-shadow: 0 2px 14px rgba(0,0,0,.6), 0 1px 3px rgba(0,0,0,.5); }
 .photo-break p.font-script { font-family: var(--font-script); font-style: normal; font-size: 54px; line-height: 1.1; }
 
 /* ---------- Couple ---------- */
