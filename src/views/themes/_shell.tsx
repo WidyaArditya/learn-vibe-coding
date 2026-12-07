@@ -103,9 +103,9 @@ function EventCard({ ev, couple }: { ev: EventItem; couple: string }) {
       <div class="actions">
         <a class="btn small" href={mapsLink} target="_blank" rel="noopener">📍 Lihat Lokasi</a>
         <a class="btn small ghost" href={googleCalendarUrl(ev, couple)} target="_blank" rel="noopener">🗓 Simpan Tanggal</a>
+        <button type="button" class="btn small ghost map-toggle" data-map-toggle>🗺 Tampilkan Peta</button>
       </div>
       <div class="map-box" data-map={mapsEmbedUrl(ev.venue, ev.address)} hidden></div>
-      <button type="button" class="btn small ghost" style="margin-top:12px" data-map-toggle>Tampilkan Peta</button>
     </div>
   );
 }
