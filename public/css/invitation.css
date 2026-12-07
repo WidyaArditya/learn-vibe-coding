@@ -84,20 +84,22 @@ h1, h2, h3, p { margin: 0; }
 .js #cover { position: fixed; inset: 0; z-index: 60; }
 #cover .cover-bg { position: absolute; inset: 0; background-size: cover; background-position: center; transform: scale(1.06); }
 #cover .cover-bg::after { content: ""; position: absolute; inset: 0; background: var(--overlay); }
-#cover .curtain { position: absolute; top: 0; bottom: 0; width: 50%; background: var(--bg); z-index: 0; display: none; }
-/* Pattern spans the full viewport width so the tile is continuous across both doors */
+#cover .curtain { position: absolute; top: 0; bottom: 0; width: 50%; background: var(--bg); z-index: 0; display: none; overflow: hidden; }
+/* The pattern layer is as wide as the whole screen and anchored to the outer edge,
+   so both doors show one continuous tile; overflow:hidden clips it to its own half. */
 #cover .curtain::before { content: ""; position: absolute; top: 0; bottom: 0; width: 200%; background: var(--pattern); opacity: .6; }
 #cover .curtain.l { left: 0; }
 #cover .curtain.l::before { left: 0; }
 #cover .curtain.r { right: 0; }
 #cover .curtain.r::before { right: 0; }
-/* Seam lines on both doors — they fade out through the middle so they never cut through the names */
-#cover .curtain.l::after, #cover .curtain.r::after {
+/* Each door carries its own gold edge, so both sides have a line when they slide apart.
+   Fades out through the middle so it never cuts through the names or the button. */
+#cover .curtain::after {
   content: ""; position: absolute; top: 0; bottom: 0; width: 1px;
   background: linear-gradient(180deg, var(--accent) 0%, transparent 18%, transparent 82%, var(--accent) 100%);
 }
-#cover .curtain.l::after { right: 0; transform: translateX(50%); }
-#cover .curtain.r::after { left: 0; transform: translateX(-50%); }
+#cover .curtain.l::after { right: 0; }
+#cover .curtain.r::after { left: 0; }
 .cover-curtain #cover .curtain { display: block; }
 .cover-curtain #cover .cover-bg { opacity: .0; }
 .cover-curtain #cover { color: var(--text); }
